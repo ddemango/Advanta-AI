@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { apps } from "@/lib/apps";
 
 export const metadata: Metadata = {
-  title: "Apps | Advanta AI",
+  title: "Apps",
   description:
     "Mobile apps built by Advanta AI, with each app's privacy policy and terms of use.",
   alternates: { canonical: "/apps" },

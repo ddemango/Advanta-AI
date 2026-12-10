@@ -17,7 +17,7 @@ export async function generateMetadata({
   const app = getApp((await params).slug);
   if (!app) return {};
   return {
-    title: `${app.name} Terms of Use | Advanta AI`,
+    title: `${app.name} Terms of Use`,
     description: `The user agreement for ${app.name}.`,
     alternates: { canonical: `/apps/${app.slug}/terms` },
   };

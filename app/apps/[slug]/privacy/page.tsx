@@ -17,7 +17,7 @@ export async function generateMetadata({
   const app = getApp((await params).slug);
   if (!app) return {};
   return {
-    title: `${app.name} Privacy Policy | Advanta AI`,
+    title: `${app.name} Privacy Policy`,
     description: `How ${app.name} collects, uses and protects your information.`,
     alternates: { canonical: `/apps/${app.slug}/privacy` },
   };
