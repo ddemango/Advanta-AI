@@ -16,8 +16,8 @@ const routes = [
   { url: "/case-studies", priority: 0.7, changeFrequency: "monthly" },
   { url: "/apps", priority: 0.8, changeFrequency: "monthly" },
   ...apps.flatMap((a) => [
-    { url: `/apps/${a.slug}/privacy`, priority: 0.3, changeFrequency: "yearly" },
-    { url: `/apps/${a.slug}/terms`, priority: 0.3, changeFrequency: "yearly" },
+    ...(a.privacyUrl ? [] : [{ url: `/apps/${a.slug}/privacy`, priority: 0.3, changeFrequency: "yearly" }]),
+    ...(a.termsUrl ? [] : [{ url: `/apps/${a.slug}/terms`, priority: 0.3, changeFrequency: "yearly" }]),
   ]),
   { url: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { url: "/terms", priority: 0.3, changeFrequency: "yearly" },

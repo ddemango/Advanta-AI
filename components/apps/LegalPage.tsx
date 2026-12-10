@@ -43,9 +43,15 @@ export default function LegalPage({
           </div>
           <p className="mt-12 text-sm text-gray-500">
             See also:{" "}
-            <Link href={otherHref} className="text-blue-600 hover:underline">
-              {otherLabel}
-            </Link>
+            {otherHref.startsWith("http") ? (
+              <a href={otherHref} className="text-blue-600 hover:underline">
+                {otherLabel}
+              </a>
+            ) : (
+              <Link href={otherHref} className="text-blue-600 hover:underline">
+                {otherLabel}
+              </Link>
+            )}
           </p>
         </div>
       </main>

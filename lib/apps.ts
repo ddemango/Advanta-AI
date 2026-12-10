@@ -9,6 +9,11 @@ export type AppEntry = {
   platform: string;
   status: "live" | "coming-soon";
   appStoreUrl?: string;
+  websiteUrl?: string;
+  // When an app already has its own policy/terms elsewhere, link there
+  // instead of generating a page on advanta-ai.com.
+  privacyUrl?: string;
+  termsUrl?: string;
   effectiveDate: string;
 };
 
@@ -16,6 +21,44 @@ export const CONTACT_EMAIL = "hello@advanta-ai.com";
 export const COMPANY = "Advanta AI";
 
 export const apps: AppEntry[] = [
+  {
+    slug: "clutchai",
+    name: "ClutchAI",
+    tagline:
+      "AI sports odds analysis that combines historical data with current trends and matchups. Analysis only — no wagering in the app.",
+    platform: "iOS",
+    status: "live",
+    appStoreUrl: "https://apps.apple.com/us/app/clutchai/id6776046041",
+    websiteUrl: "https://clutchai.bet",
+    privacyUrl: "https://www.clutchai.bet/privacy",
+    termsUrl: "https://www.clutchai.bet/terms",
+    effectiveDate: "December 10, 2026",
+  },
+  {
+    slug: "davidegpt",
+    name: "DavideGPT",
+    tagline:
+      "Learn AI tools in 15-minute lessons: ten courses, 581 searchable prompts and a library of guides for ChatGPT, Claude and more.",
+    platform: "iOS",
+    status: "live",
+    appStoreUrl: "https://apps.apple.com/us/app/davidegpt/id6788465367",
+    websiteUrl: "https://davidegpt.ai",
+    privacyUrl: "https://davidegpt.ai/privacy",
+    termsUrl: "https://davidegpt.ai/terms",
+    effectiveDate: "December 10, 2026",
+  },
+  {
+    slug: "rostercalls",
+    name: "RosterCalls: Fantasy Lineups",
+    tagline:
+      "Pick two players and get a clear start/sit call for fantasy football, hockey and basketball, with every factor shown.",
+    platform: "iOS",
+    status: "live",
+    appStoreUrl: "https://apps.apple.com/us/app/rostercalls-fantasy-lineups/id6814663490",
+    websiteUrl: "https://rostercalls.com",
+    privacyUrl: "https://rostercalls.com/privacy",
+    effectiveDate: "December 10, 2026",
+  },
   {
     slug: "unwind-with-ma-dukes",
     name: "Unwind with Ma Dukes",
@@ -36,6 +79,14 @@ export const apps: AppEntry[] = [
 
 export function getApp(slug: string) {
   return apps.find((a) => a.slug === slug);
+}
+
+export function privacyHref(app: AppEntry) {
+  return app.privacyUrl ?? `/apps/${app.slug}/privacy`;
+}
+
+export function termsHref(app: AppEntry) {
+  return app.termsUrl ?? `/apps/${app.slug}/terms`;
 }
 
 export type LegalSection = { title: string; body: string[] };

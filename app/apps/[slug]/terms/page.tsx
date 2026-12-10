@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LegalPage from "@/components/apps/LegalPage";
-import { apps, getApp, termsSections } from "@/lib/apps";
+import { apps, getApp, privacyHref, termsSections } from "@/lib/apps";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return apps.map((a) => ({ slug: a.slug }));
+  return apps.filter((a) => !a.termsUrl).map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({
@@ -25,13 +25,13 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const app = getApp((await params).slug);
-  if (!app) notFound();
+  if (!app || app.termsUrl) notFound();
   return (
     <LegalPage
       app={app}
       heading="Terms of Use"
       sections={termsSections(app)}
-      otherHref={`/apps/${app.slug}/privacy`}
+      otherHref={privacyHref(app)}
       otherLabel={`${app.name} Privacy Policy`}
     />
   );

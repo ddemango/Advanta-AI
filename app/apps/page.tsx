@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { apps } from "@/lib/apps";
+import { apps, privacyHref, termsHref } from "@/lib/apps";
 
 export const metadata: Metadata = {
   title: "Apps",
@@ -53,21 +53,29 @@ export default function AppsPage() {
                       href={app.appStoreUrl}
                       className="rounded-lg bg-gray-900 text-white px-4 py-2 font-semibold hover:bg-gray-800"
                     >
-                      Download
+                      Download on the App Store
                     </a>
                   )}
                   <Link
-                    href={`/apps/${app.slug}/privacy`}
+                    href={privacyHref(app)}
                     className="rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gray-800 hover:bg-gray-50"
                   >
                     Privacy Policy
                   </Link>
                   <Link
-                    href={`/apps/${app.slug}/terms`}
+                    href={termsHref(app)}
                     className="rounded-lg border border-gray-300 px-4 py-2 font-semibold text-gray-800 hover:bg-gray-50"
                   >
                     Terms of Use
                   </Link>
+                  {app.websiteUrl && (
+                    <a
+                      href={app.websiteUrl}
+                      className="rounded-lg px-4 py-2 font-semibold text-blue-600 hover:underline"
+                    >
+                      Website
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
