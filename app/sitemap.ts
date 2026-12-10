@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { apps } from "@/lib/apps";
 
 const BASE = "https://advanta-ai.com";
 
@@ -13,6 +14,11 @@ const routes = [
   { url: "/contact", priority: 0.7, changeFrequency: "monthly" },
   { url: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { url: "/case-studies", priority: 0.7, changeFrequency: "monthly" },
+  { url: "/apps", priority: 0.8, changeFrequency: "monthly" },
+  ...apps.flatMap((a) => [
+    { url: `/apps/${a.slug}/privacy`, priority: 0.3, changeFrequency: "yearly" },
+    { url: `/apps/${a.slug}/terms`, priority: 0.3, changeFrequency: "yearly" },
+  ]),
   { url: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { url: "/terms", priority: 0.3, changeFrequency: "yearly" },
   // Free tools

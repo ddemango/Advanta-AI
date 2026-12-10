@@ -19,6 +19,7 @@ const footerNav = {
   ],
   resources: [
     { name: "Free AI Tools", href: "/free-tools" },
+    { name: "Our Apps", href: "/apps" },
     { name: "AI Marketplace", href: "/marketplace" },
     { name: "Blog", href: "/blog" },
     { name: "ROI Calculator", href: "/roi-calculator" },
@@ -31,6 +32,7 @@ const footerNav = {
   legal: [
     { name: "Privacy Policy", href: "/privacy" },
     { name: "Terms of Service", href: "/terms" },
+    { name: "App Privacy & Terms", href: "/apps" },
   ],
 };
 

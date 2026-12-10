@@ -12,6 +12,7 @@ const navigation = [
   { name: "Blog", href: "/blog" },
   { name: "AI Marketplace", href: "/marketplace" },
   { name: "Free Tools", href: "/free-tools" },
+  { name: "Apps", href: "/apps" },
   { name: "ROI Calculator", href: "/roi-calculator" },
 ];
 
